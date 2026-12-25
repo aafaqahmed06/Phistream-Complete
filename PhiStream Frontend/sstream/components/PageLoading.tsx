@@ -1,3 +1,4 @@
+import { ScrollToTop } from "./ScrollToTop";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 
 /**
@@ -8,6 +9,7 @@ import { SiteFooter, SiteNav } from "./SiteChrome";
 export function PageLoading() {
   return (
     <>
+      <ScrollToTop />
       <SiteNav />
       <main id="main" aria-busy="true">
         <section className="surface-ink pb-16 pt-40 md:pb-24 md:pt-48">
