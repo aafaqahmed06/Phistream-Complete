@@ -5,8 +5,8 @@ type EyebrowProps = {
   className?: string;
   /**
    * Which surface this label sits on. The palette's muted colours are NOT
-   * interchangeable: taupe on ink is 5.29:1 and reads fine, but taupe on cream
-   * is 2.59:1 and fails, and gold on cream is 2.23:1 and fails.
+   * interchangeable: taupe on ink is 5.35:1 and reads fine, but taupe on cream
+   * is 2.45:1 and fails, and gold on cream is 2.11:1 and fails.
    *
    * There is deliberately no "on-gold" tone. ink/70 over a gold fill computes
    * to 3.53:1, which fails at this size, so a label on gold has to be full ink

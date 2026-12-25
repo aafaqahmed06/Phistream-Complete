@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   Phistreams design tokens (one palette and one type family for the whole site)
+   Phistreams design tokens (one palette and two type families for the whole site)
    ----------------------------------------------------------------------------
    COLOUR ROLES
-     gold      #E9B44C  accents and primary actions ON DARK, key statistics
-     ink       #14213D  primary dark surface, text on light
-     cream     #F4EDE0  light surfaces, text on dark
-     taupe     #B9B2A5  captions, muted text and dividers ON DARK
-     terra     #FF6B5B  coral accent and primary actions ON LIGHT
-     navy      #2A9D8F  teal card fills and secondary accents
-     gold-deep #A87500  hairline emphasis on light
+     gold      #C89B3B  accents and primary actions ON DARK, key statistics
+     ink       #2A201A  primary dark surface, text on light
+     cream     #ECE9DF  light surfaces, text on dark
+     taupe     #A69376  captions, muted text and dividers ON DARK
+     terra     #964C37  rust accent and primary actions ON LIGHT
+     navy      #1A315B  support colour; never beside ink (1.2 : 1)
+     gold-deep #8A6A2A  hairline emphasis on light
 
    VERIFIED CONTRAST (WCAG 2.1 relative luminance, computed, not eyeballed)
 
@@ -44,20 +44,20 @@
 
 @theme {
   /* ---- palette: generates bg-ink, text-gold, border-taupe, ... ---- */
-  --color-ink: #14213d;
-  --color-cream: #f4ede0;
-  --color-gold: #e9b44c;
-  --color-gold-deep: #a87500;
-  --color-taupe: #b9b2a5;
-  --color-terra: #ff6b5b;
-  --color-navy: #2a9d8f;
+  --color-ink: #2a201a;
+  --color-cream: #ece9df;
+  --color-gold: #c89b3b;
+  --color-gold-deep: #8a6a2a;
+  --color-taupe: #a69376;
+  --color-terra: #964c37;
+  --color-navy: #1a315b;
   /* Form errors only, cream surfaces only: 6.8:1 on cream. Not a brand
      colour -- it exists because "this field is wrong" cannot be gold. */
   --color-alert: #b42318;
 
   /* ---- type families: wired to next/font CSS variables ---- */
-  --font-display: "Freight Text Pro", "Freight Text", var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: "Freight Text Pro", "Freight Text", var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* ---- fluid type scale ---- */
@@ -66,12 +66,6 @@
   --text-display-xl: clamp(2.5rem, 6.5vw, 6rem);
   --text-display-xl--line-height: 0.94;
   --text-display-xl--letter-spacing: -0.015em;
-
-  /* Reserved for SHORT lines -- it is 8rem at the top of its clamp and anything
-     past ~14 characters will wrap. Only CtaBand's "Your move." uses it. */
-  --text-display-2xl: clamp(3.25rem, 9vw, 8rem);
-  --text-display-2xl--line-height: 0.88;
-  --text-display-2xl--letter-spacing: -0.02em;
 
   --text-display-l: clamp(2.5rem, 5.5vw, 4.5rem);
   --text-display-l--line-height: 0.98;
@@ -147,23 +141,13 @@
   .bg-ink {
     --focus-ring: var(--color-gold);
   }
-
-  .wonk {
-    font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 100;
-  }
-
-  /* The loudest setting. Reserved for a handful of display moments; at SOFT 85
-     the terminals curl enough to look broken at body sizes. */
-  .wonk-hard {
-    font-variation-settings: "SOFT" 85, "WONK" 1, "opsz" 100;
-  }
 }
 
 /* ============================================================================
    Control room (/admin)
    ----------------------------------------------------------------------------
    Internal data tool: tables and forms read better in a sans at the original
-   compact sizes, so the public site's serif and larger sizes are re-scoped here.
+   compact sizes, so the public site's larger sizes are re-scoped here.
    ========================================================================= */
 
 .admin-scope {
@@ -179,16 +163,14 @@
    Layout primitives
    ========================================================================= */
 
-/* The shared page edge: the same gutter and 1280px measure the header, hero
-   caption, home sections and footer use, so every page's content lines up. */
+/* The shared page edge: the same margin the header, home page and footer use,
+   so everything lines up on every page. */
 :root {
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: max(2.7vw, 18px);
 }
 
 .container-x {
   width: 100%;
-  max-width: calc(1280px + 2 * var(--gutter));
-  margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
@@ -228,127 +210,8 @@
   display: none;
 }
 
-/* Bleed a display glyph off the edge of its section without causing
-   horizontal document overflow. */
-.bleed-glyph {
-  position: absolute;
-  font-family: var(--font-display);
-  line-height: 1;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Tickers and marquees fade at both ends instead of shearing off mid-glyph.
-   The mask lives on the viewport-width wrapper, never on the moving track --
-   the track is wider than the screen, so its own edges are off-canvas. */
-.fade-x {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 7%,
-    black 93%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 7%,
-    black 93%,
-    transparent
-  );
-}
-
 /* ============================================================================
-   The highlighter
-   ----------------------------------------------------------------------------
-   Gold as a FILL behind ink text. This is the one way gold is allowed to be
-   more than a stroke or a label: ink-on-gold is 6.15:1, so the phrase inside
-   the block has more contrast than the body copy around it, not less. It works
-   on ink AND on cream, which is what makes a single .highlight class viable on
-   both surfaces.
-
-   Note the padding has to be generous enough that the block clears the
-   cap-height of a 6rem display face without the descenders falling out of it.
-
-   box-decoration-break: clone makes the block redraw on every line when the
-   phrase wraps, rather than stretching one padding box across the break.
-   ========================================================================= */
-
-.highlight {
-  background-color: var(--color-gold);
-  color: var(--color-ink);
-  padding: 0.02em 0.16em 0.06em;
-  margin-inline: -0.05em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* The same fill, but tilted -- reads as a sticker rather than a highlighter
-   stroke. Inline-block so the rotation survives a line break. */
-.highlight-tilt {
-  display: inline-block;
-  background-color: var(--color-gold);
-  color: var(--color-ink);
-  padding: 0.02em 0.2em 0.08em;
-  transform: rotate(-1.6deg);
-}
-
-/* ============================================================================
-   Scanlines
-   ----------------------------------------------------------------------------
-   A fixed broadcast-texture layer over the whole document. Kept at 6% ink so it
-   is a texture and not a veil: recomputed, cream-on-ink inside the overlay is
-   still 12.25:1, and ink-on-cream only gains contrast. No blend mode -- a
-   blended full-viewport layer forces the page into a compositing group and
-   costs real frames on scroll.
-   ========================================================================= */
-
-.scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(43, 33, 26, 0.06) 0px,
-    rgba(43, 33, 26, 0.06) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-/* ============================================================================
-   Marquee (CSS-only)
-   ----------------------------------------------------------------------------
-   Used where the speed is fixed and no scroll reactivity is wanted -- the footer
-   phrase band. The JS Ticker handles the one that reacts to scroll velocity.
-
-   The track holds the list TWICE and translates -50%, which lands exactly on the
-   start of copy two. The gap lives inside each item rather than on the flex
-   container: with a container gap the track measures sum(items) + (2N-1)*gap,
-   so -50% misses by half a gap and the loop stutters once per cycle.
-   ========================================================================= */
-
-@keyframes marquee-x {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
-}
-
-/* ============================================================================
-   Hero entrance
-   ----------------------------------------------------------------------------
-   CSS rather than Motion, on purpose. The hero headline is almost certainly the
-   LCP element, and a CSS animation begins at first paint while a Motion variant
-   has to wait for hydration. Everything below the fold uses Motion.
-
-   The headline reveals word by word, the way burned-in captions land -- each
-   word is its own animated span with a hand-set delay.
+   Entrance, used on the control room's sign-in page
    ========================================================================= */
 
 @keyframes rise-in {
@@ -356,59 +219,10 @@
     opacity: 0;
     transform: translateY(0.5em);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
-/* The highlighted word lands harder and slightly out of true. */
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.55em) rotate(-6deg) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-1.6deg) scale(1);
-  }
-}
-
-/* .rise carries the animation; .rise-line adds block display for headline
-   lines. Kept separate so the same entrance can be put on a flex row (the CTA
-   cluster) without clobbering its display. */
 .rise {
-  opacity: 0;
-  animation: rise-in 0.9s var(--ease-expo-out) forwards;
-}
-
-.rise-line {
-  display: block;
-}
-
-.rise-word {
-  display: inline-block;
-  opacity: 0;
-  animation: rise-in 0.72s var(--ease-expo-out) forwards;
-}
-
-.pop-word {
-  display: inline-block;
-  opacity: 0;
-  animation: pop-in 0.7s var(--ease-back) forwards;
-  transform: rotate(-1.6deg);
-}
-
-/* Entrance, not emphasis -- never leave the text hidden. */
-@media (prefers-reduced-motion: reduce) {
-  .rise,
-  .rise-line,
-  .rise-word,
-  .pop-word {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
+  animation: rise-in 0.9s var(--ease-expo-out) backwards;
 }
 
 /* ============================================================================

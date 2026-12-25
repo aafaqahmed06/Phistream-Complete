@@ -15,10 +15,10 @@ type ButtonProps = {
 /**
  * One primary action per surface, so there is one rule to learn:
  *
- *   gold         for DARK surfaces. bg #E9B44C + text #14213D, AA at
+ *   gold         for DARK surfaces. bg #C89B3B + text #2A201A, AA at
  *                any size. Hover flips to cream + ink (13.1:1).
  *
- *   terra        for LIGHT surfaces (cream or white). bg #FF6B5B + ink text.
+ *   terra        for LIGHT surfaces (cream or white). bg #964C37 + cream text, 5.1:1.
  *                Hover flips to ink and cream, matching the closing call to
  *                action on the home page.
  *
@@ -37,7 +37,7 @@ type ButtonProps = {
  */
 const variants: Record<Variant, string> = {
   gold: "bg-gold text-ink hover:bg-cream active:translate-y-px",
-  terra: "bg-terra text-ink hover:bg-ink hover:text-cream active:translate-y-px",
+  terra: "bg-terra text-cream hover:bg-ink hover:text-cream active:translate-y-px",
   "ghost-dark":
     "border border-taupe text-cream hover:border-gold hover:text-gold",
   "ghost-light":

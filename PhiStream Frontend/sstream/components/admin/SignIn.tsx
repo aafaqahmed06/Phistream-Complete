@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { FormNotice, InputField, SubmitButton } from "@/components/ui/Field";
-import { GlyphWatermark, Wordmark } from "@/components/ui/Wordmark";
+import { Star } from "@/components/studio-home/Logo";
+import { Wordmark } from "@/components/ui/Wordmark";
 import { useAdminSession } from "./AdminSession";
 
 /**
@@ -27,7 +28,9 @@ export function SignIn() {
 
   return (
     <main id="main" className="surface-ink grain relative isolate min-h-svh overflow-hidden">
-      <GlyphWatermark className="-right-[12vw] top-1/2 -translate-y-1/2 rotate-12 text-[46vw] text-gold opacity-[0.06]" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-[12vw] top-1/2 w-[46vw] -translate-y-1/2 rotate-12 opacity-[0.06] [&_.star]:fill-gold">
+        <Star />
+      </span>
 
       <div className="container-x relative z-10 grid min-h-svh grid-cols-12 items-center gap-x-4 md:gap-x-8 gap-y-14 py-16">
         <div className="col-span-12 lg:col-span-6">

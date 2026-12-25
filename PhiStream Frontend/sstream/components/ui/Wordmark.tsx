@@ -1,53 +1,22 @@
-import type { ReactNode } from "react";
+import { Logo } from "@/components/studio-home/Logo";
 
-/**
- * The wordmark: a coral φ and "Phistream", the same lockup as the site header.
- *
- * Gold on ink is 6.22:1, AA at any size. It only ever appears on ink; the same
- * gold on cream would be 2.11:1.
- *
- * The φ is aria-hidden and the accessible name is the word beside it, so a
- * screen reader says "Phistream" once.
- */
+/** The Phi logo at text size, for the control room. Set the size with a text-* class. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-baseline gap-[0.3em] leading-none ${className}`}>
-      <span aria-hidden="true" className="text-terra" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
-        φ
-      </span>
-      <span>Phistream</span>
-    </span>
-  );
-}
-
-/** Large decorative φ for section bleeds. Purely presentational. */
-export function GlyphWatermark({
-  className = "",
-  children = "φ",
-}: {
-  className?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <span aria-hidden="true" className={`bleed-glyph select-none ${className}`}>
-      {children}
+    <span className={`inline-block align-middle [&_.star]:fill-gold [&_svg]:h-[1.7em] [&_svg]:w-auto ${className}`}>
+      <Logo />
+      <span className="sr-only">Phistream</span>
     </span>
   );
 }
 
 /**
- * The dot that says something is live. Purely decorative -- the text beside it
- * always carries the meaning, so it is never announced twice.
- *
- * It inherits `currentColor`, so the caller picks a colour that is legal on
- * whatever surface it lands on: gold on ink, gold-deep on cream.
+ * The dot that says something is live. Purely decorative: the text beside it
+ * always carries the meaning. It inherits `currentColor`.
  */
 export function LiveDot({ className = "" }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`relative inline-flex h-2 w-2 shrink-0 ${className}`}
-    >
+    <span aria-hidden="true" className={`relative inline-flex h-2 w-2 shrink-0 ${className}`}>
       <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-60" />
       <span className="relative inline-flex h-2 w-2 rounded-full bg-current" />
     </span>

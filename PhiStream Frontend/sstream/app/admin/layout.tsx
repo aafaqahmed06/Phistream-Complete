@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { AdminSessionProvider } from "@/components/admin/AdminSession";
 import { AdminGate } from "@/components/admin/AdminShell";
 
-/** Control-room-only fonts: loaded here, so public pages never download them. */
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
+/** Control-room-only font: loaded here, so public pages never download it. */
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
@@ -30,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`admin-scope ${dmSans.variable} ${jetbrainsMono.variable}`}>
+    <div className={`admin-scope ${jetbrainsMono.variable}`}>
       <AdminSessionProvider>
         <AdminGate>{children}</AdminGate>
       </AdminSessionProvider>

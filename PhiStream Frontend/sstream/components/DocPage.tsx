@@ -3,6 +3,7 @@ import { getHomeContent } from "@/lib/api";
 import { shareImage } from "@/lib/site";
 import type { Doc } from "@/lib/content";
 import { SiteCta, SiteFooter, SiteNav } from "./SiteChrome";
+import { Star } from "./studio-home/Logo";
 import { Button } from "./ui/Button";
 import { Eyebrow } from "./ui/Eyebrow";
 
@@ -77,8 +78,8 @@ export async function DocPage({ page }: { page: Doc }) {
                     <ul className="max-w-[60ch] space-y-3">
                       {section.points.map((point) => (
                         <li key={point} className="flex gap-3 text-body text-ink">
-                          <span aria-hidden="true" className="text-gold-deep">
-                            φ
+                          <span aria-hidden="true" className="mt-[0.4em] w-3.5 shrink-0 [&_.star]:fill-gold-deep">
+                            <Star />
                           </span>
                           {point}
                         </li>
@@ -102,7 +103,7 @@ export async function DocPage({ page }: { page: Doc }) {
           </div>
         </section>
 
-        {page.cta === false ? null : <SiteCta email={home?.contact.email} />}
+        {page.cta === false ? null : <SiteCta />}
       </main>
       <SiteFooter email={home?.contact.email} socialLinks={home?.socialLinks} />
     </>

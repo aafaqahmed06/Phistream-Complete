@@ -1,22 +1,7 @@
 import type { Metadata } from "next";
-import { Newsreader } from "next/font/google";
+import { dmSans, newsreader } from "@/lib/fonts";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
-import "./home.css";
-
-/**
- * The site's one type family. Newsreader stands in for Freight Text Pro (not
- * licensed for self-hosting); the font stack names Freight first so it is used
- * where installed. No italic, matching the approved preview. The control
- * room's own fonts are loaded in app/admin/layout.tsx, so public visitors never
- * download them.
- */
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -56,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable}`}
+      className={`${newsreader.variable} ${dmSans.variable}`}
     >
       {/*
         suppressHydrationWarning here is for browser extensions, not for us.

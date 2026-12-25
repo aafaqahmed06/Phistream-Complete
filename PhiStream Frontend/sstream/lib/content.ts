@@ -1,47 +1,14 @@
 /**
- * Every string on the page lives here. Sections import from this file so copy
- * can be revised without touching layout, and so the voice stays consistent.
+ * Copy for the inner pages: apply, onboarding, scheduling, services, the two
+ * tracks, case studies, careers and the legal pages. The home page and the
+ * shared header and footer keep theirs in lib/studio-home/content.ts.
  *
  * The voice: a studio for creators becoming founders and founders becoming
  * creators. It talks like the client's own team, not an agency pitch. Short
  * sentences. Concrete nouns. No "solutions", no "leverage", no "at scale".
  */
 
-/* -------------------------------------------------------------------------- */
-/* Nav                                                                        */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Sections that are built but hidden until their real content exists (see
- * "Phistreams — Demo & Placeholder Inventory", section B). Flip a flag to
- * `true` the day the content is ready -- nothing else needs to change.
- *
- *   stats       the numbers band: needs 4 real figures and the currency
- *   thinking    the articles list: needs real posts or links
- *   newsletter  the footer sign-up: needs a signup endpoint or an email tool
- */
-export const showSection: { stats: boolean; thinking: boolean; newsletter: boolean } = {
-  stats: false,
-  thinking: false,
-  newsletter: false,
-};
-
 const studioEmail = "contact@phistream.studio";
-
-const navLinks: { label: string; href: string }[] = [
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/services" },
-  { label: "How we work", href: "/how-we-work" },
-];
-// The Thinking section is hidden until real posts exist (see showSection).
-if (showSection.thinking) navLinks.push({ label: "Thinking", href: "/#thinking" });
-
-export const nav = {
-  /** Pairs with the pulsing dot. The studio's whole pitch in two words. */
-  status: "On air",
-  links: navLinks,
-  cta: { label: "Apply to work with us", href: "/apply" },
-} as const;
 
 /* -------------------------------------------------------------------------- */
 /* Hero                                                                       */
@@ -94,44 +61,6 @@ export const hero = {
   rail: "Creators · Founders · Islamabad",
   scrollCue: "Scroll",
   est: "Islamabad",
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Stats                                                                      */
-/* -------------------------------------------------------------------------- */
-
-/**
- * `display` is the literal string the split-flap counter lands on, so the
- * symbol, the grouping and the unit are all authored here rather than being
- * reassembled from a number at render time.
- */
-export const stats = {
-  eyebrow: "The receipts",
-  heading: "Views are easy. These are the numbers we actually get judged on.",
-  // ponytail: placeholder figures from the copy doc -- replace every one with
-  // real numbers before launch.
-  items: [
-    {
-      display: "[XX]",
-      label: "Creators and founders advised",
-      note: "Placeholder",
-    },
-    {
-      display: "[£XXk / $XXk]",
-      label: "Revenue moved through funnels we've built",
-      note: "Placeholder",
-    },
-    {
-      display: "[XX]",
-      label: "Engagements completed",
-      note: "Placeholder",
-    },
-    {
-      display: "[XX]",
-      label: "Months since founding",
-      note: "Placeholder",
-    },
-  ],
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -257,49 +186,6 @@ export const approach = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
-/* Studio                                                                     */
-/* -------------------------------------------------------------------------- */
-
-export const studio = {
-  eyebrow: "04 — The studio",
-  heading: "Five people. Based in Islamabad.",
-  lead: "The people who pitch the work are the people who make it.",
-  members: [
-    { name: "M. Wasay Hayat", role: "CEO" },
-    { name: "Aafaq Ahmed", role: "CTO" },
-    { name: "Hannan Khalid", role: "COO" },
-    { name: "Ali Ghumman", role: "CFO" },
-    { name: "Durre Maya", role: "Creative Director" },
-  ],
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Thinking                                                                   */
-/* -------------------------------------------------------------------------- */
-
-/** Titles only until the posts exist -- shown as "Coming soon", not links. */
-export const thinking = {
-  eyebrow: "05 — Thinking",
-  heading: "Things we have been saying out loud.",
-  soon: "Coming soon",
-  items: [
-    {
-      category: "Funnels",
-      title: "Your funnel is a confession. Read it properly.",
-    },
-    {
-      category: "Strategy",
-      title: "Nobody subscribes to a posting schedule. They subscribe to an offer.",
-    },
-    {
-      category: "Formats",
-      title:
-        "The founder who won't go on camera is leaving distribution on the table.",
-    },
-  ],
-} as const;
-
-/* -------------------------------------------------------------------------- */
 /* Closing CTA                                                                */
 /* -------------------------------------------------------------------------- */
 
@@ -312,14 +198,6 @@ export const cta = {
   /** Live contact email from the backend replaces `email` when available. */
   email: studioEmail,
   sticker: "Replies under 1hr",
-} as const;
-
-/** The form inside the closing CTA. Posts to POST /api/v1/contact. */
-export const contactForm = {
-  submit: "Send it over",
-  successTitle: "Thanks — it is with us.",
-  successBody: "Someone from the studio will be in touch within a day.",
-  sendAnother: "Send another message",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -446,52 +324,6 @@ export const schedule = {
   failed: "We could not check your link just now.",
   retry: "Try again",
   contact: { label: "Email the studio", href: `mailto:${studioEmail}` },
-} as const;
-
-/* -------------------------------------------------------------------------- */
-/* Footer                                                                     */
-/* -------------------------------------------------------------------------- */
-
-export const footer = {
-  /** The full-bleed band above the footer proper. Scrolling, gold on ink. */
-  phraseBand: [
-    "Own the audience",
-    "Build the business",
-    "Keep the upside",
-    "Post less, mean more",
-  ],
-  columns: [
-    {
-      title: "Studio",
-      links: [
-        { label: "About", href: "/#studio" },
-        { label: "Careers", href: "/careers" },
-        { label: "Contact", href: "/#contact" },
-      ],
-    },
-    {
-      title: "Services",
-      links: services.items.map((s) => ({
-        label: s.title,
-        href: `/services#${s.slug}`,
-      })),
-    },
-  ],
-  /** City only until a street address is confirmed. */
-  office: { city: "Islamabad" },
-  /** Empty until real handles exist; live socials from the backend win. */
-  socials: [] as { label: string; href: string }[],
-  newsletter: {
-    label: "The Golden Hour — one email a month. Funnels, formats, and what's actually converting.",
-    placeholder: "you@somewhere.com",
-    submit: "Subscribe",
-  },
-  copyright: "© 2026 Phistreams",
-  legal: [
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
-  ],
-  quip: "Made in Islamabad. Mostly between uploads.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -853,7 +685,7 @@ export const pages: Record<string, Doc> = {
       {
         heading: "Our content",
         body: [
-          "The text, the design and the Phistreams φ mark belong to Phistreams. Work marked as illustrative is a representative example of how an engagement runs, not a real client result.",
+          "The text, the design and the Phi logo belong to Phistreams. Work marked as illustrative is a representative example of how an engagement runs, not a real client result.",
         ],
       },
       {
