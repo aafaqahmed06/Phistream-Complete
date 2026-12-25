@@ -35,6 +35,10 @@ describe.skipIf(!TEST_DATABASE_URL)('CRM sync outbox (PostgreSQL)', () => {
   beforeAll(async () => {
     admin = await connectAdmin();
     await resetAndMigrate(admin);
+    // applications.form_version references application_forms, so the form has to exist first.
+    await admin.query(
+      `insert into application_forms (version, definition) values ('crm-test-v1', '{"questions": []}')`,
+    );
     database = createTestDatabase(5);
     app = await buildApp({
       config: testConfig({ CONTACT_RATE_LIMIT_MAX: '1000' }),
@@ -65,7 +69,7 @@ describe.skipIf(!TEST_DATABASE_URL)('CRM sync outbox (PostgreSQL)', () => {
     );
     const application = await admin.query<{ id: string }>(
       `insert into applications (reference, lead_id, form_version)
-       values ('CRM-1', $1, 'legacy-v1') returning id`,
+       values ('CRM-1', $1, 'crm-test-v1') returning id`,
       [lead.rows[0]?.id],
     );
     return { leadId: lead.rows[0]?.id ?? '', applicationId: application.rows[0]?.id ?? '' };
