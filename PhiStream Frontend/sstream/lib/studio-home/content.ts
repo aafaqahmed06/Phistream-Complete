@@ -92,7 +92,7 @@ export const footer = {
     { label: "Operations", href: "/services#operations" },
     { label: "Scaling", href: "/services#scaling" },
   ],
-  copyright: "© 2026 Phistreams, Islamabad",
+  copyright: "© 2026 Phistream, Islamabad",
   legal: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },

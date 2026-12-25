@@ -128,7 +128,7 @@ export const realServiceTiers: readonly RealTier[] = [
     slug: 'creator-represented',
     name: 'Creator · Represented — Growth + PR, Sponsorships & Events',
     description:
-      'Everything in Operator, plus Phistreams actively sourcing and negotiating income on the creator’s behalf. A monthly retainer plus a commission on the deals we secure.',
+      'Everything in Operator, plus Phistream actively sourcing and negotiating income on the creator’s behalf. A monthly retainer plus a commission on the deals we secure.',
     priceAmount: 1_200_000,
     currency: 'USD',
     billingPeriod: 'month',

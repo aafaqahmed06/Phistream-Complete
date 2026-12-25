@@ -500,7 +500,7 @@
       "key": "contact_consent",
       "type": "boolean",
       "required": true,
-      "label": "I agree to Phistreams contacting me about this application.",
+      "label": "I agree to Phistream contacting me about this application.",
       "description": "We keep your answers only to review your application and work with you. See the Privacy page."
     }
   ]

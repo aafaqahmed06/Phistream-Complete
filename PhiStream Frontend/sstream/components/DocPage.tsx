@@ -13,11 +13,11 @@ export function docMetadata(page: Doc, path: string): Metadata {
     description: page.lead,
     alternates: { canonical: path },
     openGraph: {
-      title: `${page.name} — Phistreams`,
+      title: `${page.name} — Phistream`,
       description: page.lead,
       url: path,
       type: "website",
-      siteName: "Phistreams",
+      siteName: "Phistream",
       images: [shareImage],
     },
   };

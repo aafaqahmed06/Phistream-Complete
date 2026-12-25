@@ -1,9 +1,9 @@
-# Eligibility form: `eligibility-2026-10.json`
+# Eligibility form: `eligibility-2026-12.json`
 
 The questions behind `/apply`. Published as data, never hard-coded:
 
 ```bash
-npm run forms:publish -- 2026-10 forms/eligibility-2026-10.json
+npm run forms:publish -- 2026-12 forms/eligibility-2026-12.json
 ```
 
 This validates the file with the API's own schema, retires the current ACTIVE
@@ -13,6 +13,9 @@ file, edit it and publish it under a new version name.
 
 The applicant's name, email, phone, company and chosen way of working are
 collected by the page itself, so they are not repeated here.
+
+`2026-12` replaces `2026-10`. The only change is the studio name in the consent
+question, now "Phistream".
 
 ## What the form is for
 

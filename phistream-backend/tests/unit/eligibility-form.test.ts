@@ -9,7 +9,7 @@ import {
 
 /** The real eligibility form, as published with `npm run forms:publish`. */
 const raw: unknown = JSON.parse(
-  readFileSync(new URL('../../forms/eligibility-2026-10.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../forms/eligibility-2026-12.json', import.meta.url), 'utf8'),
 );
 
 const definition = formDefinitionSchema.parse(raw);
@@ -36,7 +36,7 @@ const creator = {
   contact_consent: true,
 };
 
-describe('eligibility form (forms/eligibility-2026-10.json)', () => {
+describe('eligibility form (forms/eligibility-2026-12.json)', () => {
   it('is a valid form definition', () => {
     expect(definition.questions.length).toBeGreaterThan(10);
   });

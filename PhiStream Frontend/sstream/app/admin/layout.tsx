@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
  * into a cached page.
  */
 export const metadata: Metadata = {
-  title: { default: "Control room — Phistreams", template: "%s — Control room" },
+  title: { default: "Control room — Phistream", template: "%s — Control room" },
   robots: { index: false, follow: false, nocache: true },
 };
 

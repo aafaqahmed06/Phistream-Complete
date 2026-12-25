@@ -87,10 +87,10 @@ This validates the file, retires the current ACTIVE version, and makes the new v
 
 ### Going live with real content (replacing the demo data)
 
-The real eligibility form is `forms/eligibility-2026-10.json` (see `forms/README.md` for what each question is for). The real service tiers are in `src/db/content/service-tiers.ts`. Run these against production **in this order**:
+The real eligibility form is `forms/eligibility-2026-12.json` (see `forms/README.md` for what each question is for). The real service tiers are in `src/db/content/service-tiers.ts`. Run these against production **in this order**:
 
 ```bash
-npm run forms:publish -- 2026-10 forms/eligibility-2026-10.json   # retires demo-v1
+npm run forms:publish -- 2026-12 forms/eligibility-2026-12.json   # retires demo-v1
 npm run content:tiers                                              # real tiers live, demo tiers hidden
 npm run db:unseed-content                                          # demo FAQs, testimonials, email, phone, socials
 npm run db:unseed-content -- --admin                               # demo applications, leads, staff (last)

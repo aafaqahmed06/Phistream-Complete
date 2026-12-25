@@ -13,7 +13,7 @@ export const shareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Phistreams: creators become founders, founders become creators",
+  alt: "Phistream: creators become founders, founders become creators",
 };
 
 export const siteUrl = (

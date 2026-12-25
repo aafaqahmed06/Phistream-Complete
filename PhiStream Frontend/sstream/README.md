@@ -1,4 +1,4 @@
-# Phistreams website
+# Phistream website
 
 The public site and staff control room for a studio that works with **creators
 and founders**. Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and

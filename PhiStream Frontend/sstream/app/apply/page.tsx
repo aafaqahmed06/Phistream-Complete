@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   description: apply.lead,
   alternates: { canonical: "/apply" },
   openGraph: {
-    title: "Apply — Phistreams",
+    title: "Apply — Phistream",
     description: apply.lead,
     url: "/apply",
     type: "website",
-    siteName: "Phistreams",
+    siteName: "Phistream",
     images: [shareImage],
   },
 };

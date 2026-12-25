@@ -13,7 +13,7 @@ export default async function Home() {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Phistreams",
+    name: "Phistream",
     url: siteUrl,
     logo: `${siteUrl}/icon.svg`,
     email: home?.contact.email ?? contactEmail,

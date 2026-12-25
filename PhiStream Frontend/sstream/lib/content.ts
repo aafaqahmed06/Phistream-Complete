@@ -40,7 +40,7 @@ const heroLines: HeroLine[] = [
 export const hero = {
   eyebrow: "A studio for creators and founders — Islamabad",
   headline: { lines: heroLines },
-  lead: "Phistreams builds the business behind the audience, and the audience behind the business. Funnels, operations, identity, and the scaling plan that turns attention into equity.",
+  lead: "Phistream builds the business behind the audience, and the audience behind the business. Funnels, operations, identity, and the scaling plan that turns attention into equity.",
   /**
    * Two entry points instead of a CTA pair, each into its own track page.
    */
@@ -598,7 +598,7 @@ export const pages: Record<string, Doc> = {
   careers: {
     name: "Careers",
     eyebrow: "Careers",
-    title: "Work at Phistreams.",
+    title: "Work at Phistream.",
     lead: "Five people in Islamabad, building the business behind the audience and the audience behind the business.",
     sections: [
       {
@@ -625,7 +625,7 @@ export const pages: Record<string, Doc> = {
       {
         heading: "Who we are",
         body: [
-          `Phistreams is a studio based in Islamabad. For anything about your data, email ${studioEmail}.`,
+          `Phistream is a studio based in Islamabad. For anything about your data, email ${studioEmail}.`,
         ],
       },
       {
@@ -685,7 +685,7 @@ export const pages: Record<string, Doc> = {
       {
         heading: "Our content",
         body: [
-          "The text, the design and the Phi logo belong to Phistreams. Work marked as illustrative is a representative example of how an engagement runs, not a real client result.",
+          "The text, the design and the Phi logo belong to Phistream. Work marked as illustrative is a representative example of how an engagement runs, not a real client result.",
         ],
       },
       {

@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   // Pages give a short title; the template adds the name once.
   title: {
-    default: "Phistreams — A studio for creators and founders",
-    template: "%s — Phistreams",
+    default: "Phistream — A studio for creators and founders",
+    template: "%s — Phistream",
   },
-  applicationName: "Phistreams",
+  applicationName: "Phistream",
   // "./" resolves against metadataBase to each page's own URL.
   alternates: { canonical: "./" },
   description:
-    "Phistreams builds the business behind the audience, and the audience behind the business. Funnels, operations, identity and scaling. Islamabad.",
+    "Phistream builds the business behind the audience, and the audience behind the business. Funnels, operations, identity and scaling. Islamabad.",
   keywords: [
     "creator studio",
     "founder-led content",
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     "founder personal brand",
   ],
   openGraph: {
-    title: "Phistreams — A studio for creators and founders",
+    title: "Phistream — A studio for creators and founders",
     description:
-      "Creators become founders. Founders become creators. Phistreams turns attention into equity.",
+      "Creators become founders. Founders become creators. Phistream turns attention into equity.",
     type: "website",
-    siteName: "Phistreams",
+    siteName: "Phistream",
     locale: "en_US",
   },
   // The share image comes from app/opengraph-image.png; Twitter falls back to it.
