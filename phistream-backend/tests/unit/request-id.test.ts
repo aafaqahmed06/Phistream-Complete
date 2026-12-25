@@ -7,7 +7,7 @@ import { generateRequestId } from '../../src/shared/http/request-id.js';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function requestWith(headers: IncomingMessage['headers']): IncomingMessage {
-  return { headers } as IncomingMessage;
+  return { headers } as unknown as IncomingMessage;
 }
 
 describe('generateRequestId', () => {

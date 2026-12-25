@@ -47,7 +47,7 @@ describe('health endpoints', () => {
 
 describe('readiness endpoint', () => {
   function stubDatabase(ping: () => Promise<void>): Database {
-    return { db: {} as Database['db'], ping, close: () => Promise.resolve() };
+    return { db: {} as unknown as Database['db'], ping, close: () => Promise.resolve() };
   }
 
   it.each(['/health/ready', '/api/v1/health/ready'])(
@@ -107,7 +107,7 @@ describe('readiness endpoint', () => {
     const app = await buildApp({
       config: testConfig(),
       database: {
-        db: {} as Database['db'],
+        db: {} as unknown as Database['db'],
         ping: () => Promise.resolve(),
         close: () => {
           closed++;
