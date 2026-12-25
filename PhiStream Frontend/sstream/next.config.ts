@@ -59,6 +59,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // /_next/image returns 404 on the deployed site (the files themselves are
+  // served fine), so <Image> points straight at them. Keep new pictures sized
+  // for the web: nothing resizes them.
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
